@@ -1,0 +1,15 @@
+import { DEFAULT_MODEL } from "@/lib/agent";
+import { allowPrivateDefault } from "@/lib/ssrf";
+
+export const dynamic = "force-dynamic";
+
+export function GET() {
+  return Response.json(
+    {
+      groq: Boolean(process.env.GROQ_API_KEY?.trim()),
+      model: process.env.GROQ_MODEL?.trim() || DEFAULT_MODEL,
+      allowPrivate: allowPrivateDefault(),
+    },
+    { headers: { "cache-control": "no-store" } },
+  );
+}
