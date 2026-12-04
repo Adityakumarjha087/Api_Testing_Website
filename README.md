@@ -16,6 +16,8 @@ npm run dev                  # http://localhost:3000
 | `GROQ_API_KEY` | yes (for the agent) | Key from https://console.groq.com/keys |
 | `GROQ_MODEL` | no | Any Groq chat model with tool use. Default `openai/gpt-oss-120b` |
 | `APP_PASSWORD` | no | Shared password. When set, the page and every API route require it (7-day session cookie) |
+| `AGENT_RUNS_PER_HOUR` | no | Agent runs per visitor (IP) per hour. Default 10 in production, off in dev; `0` disables |
+| `PROXY_REQUESTS_PER_MINUTE` | no | Studio requests per visitor per minute. Default 30 in production, off in dev; `0` disables |
 | `ALLOW_PRIVATE_NETWORK` | no | Allow requests to localhost / private IPs. Default: on in dev, off in production |
 
 The Request Studio works without a key; only the agent needs one.
@@ -56,4 +58,6 @@ tests                Vitest suites
 
 The server fetches URLs on the user's behalf, so it blocks link-local/metadata addresses always and
 private addresses in production, re-checks every redirect hop, caps response size (2 MB) and time (20 s).
-If you deploy this publicly, set `APP_PASSWORD`: without it anyone who can reach the site can spend your Groq quota.
+Visitors are rate limited per IP address. The counters are kept in server memory, so on a platform that runs several
+instances each instance counts separately; use a shared store (e.g. Redis) if you need a hard cap.
+If you deploy this publicly and want it private, set `APP_PASSWORD`: without it anyone who can reach the site can spend your Groq quota.

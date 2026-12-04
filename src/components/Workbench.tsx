@@ -41,6 +41,7 @@ export default function Workbench({ locked = false }: { locked?: boolean }) {
   const [mode, setMode] = useState<SceneMode>("idle");
   const [view, setView] = useState<View>("agent");
   const [now, setNow] = useState(() => Date.now());
+  const [runsLeft, setRunsLeft] = useState<number | null>(null);
 
   const history = useSyncExternalStore(subscribeHistory, getHistory, getServerHistory);
   const agentAbort = useRef<AbortController | null>(null);
@@ -112,6 +113,8 @@ export default function Workbench({ locked = false }: { locked?: boolean }) {
         body: JSON.stringify({ messages }),
         signal: controller.signal,
       });
+      const remaining = res.headers.get("x-ratelimit-remaining");
+      if (remaining !== null && /^\d+$/.test(remaining)) setRunsLeft(Number(remaining));
       if (!res.ok || !res.body) {
         const data = await res.json().catch(() => null);
         throw new Error(data?.error?.message ?? `The server answered with ${res.status}.`);
@@ -295,6 +298,7 @@ export default function Workbench({ locked = false }: { locked?: boolean }) {
             turns={turns}
             busy={busy}
             health={health}
+            runsLeft={runsLeft}
             onSend={runAgent}
             onStop={() => agentAbort.current?.abort()}
             onOpenStep={(step) =>

@@ -21,6 +21,7 @@ export default function AgentPanel({
   turns,
   busy,
   health,
+  runsLeft,
   onSend,
   onStop,
   onOpenStep,
@@ -28,6 +29,7 @@ export default function AgentPanel({
   turns: Turn[];
   busy: boolean;
   health: Health | null;
+  runsLeft: number | null;
   onSend: (text: string) => void;
   onStop: () => void;
   onOpenStep: (step: Step) => void;
@@ -195,6 +197,12 @@ export default function AgentPanel({
         </form>
         <p className="mt-1.5 px-1 text-[11px] text-dim">
           Enter to run · Shift+Enter for a new line{health?.groq ? ` · ${health.model}` : ""}
+          {runsLeft !== null ? (
+            <span className={runsLeft === 0 ? "text-warn" : ""}>
+              {" "}
+              · {runsLeft} run{runsLeft === 1 ? "" : "s"} left this hour
+            </span>
+          ) : null}
         </p>
       </div>
     </section>
