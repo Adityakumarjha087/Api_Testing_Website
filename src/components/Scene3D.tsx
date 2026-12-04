@@ -16,7 +16,7 @@ const SPEED: Record<SceneMode, number> = { idle: 0.2, busy: 1.5, pass: 0.4, fail
  * Full-screen WebGL backdrop: a wireframe core with orbiting "request packets".
  * It speeds up and changes colour with the state of the current test run.
  */
-export default function Scene3D({ mode }: { mode: SceneMode }) {
+export default function Scene3D({ mode, centered = false }: { mode: SceneMode; centered?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const modeRef = useRef<SceneMode>(mode);
 
@@ -132,9 +132,10 @@ export default function Scene3D({ mode }: { mode: SceneMode }) {
           camera.aspect = width / height;
           camera.updateProjectionMatrix();
           // Sit behind the agent column on desktop, centred on small screens.
-          const fraction = width >= 1024 ? (264 + (width - 264) * 0.25) / width : 0.5;
+          const wide = width >= 1024 && !centered;
+          const fraction = wide ? (264 + (width - 264) * 0.25) / width : 0.5;
           const halfWidth = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z * camera.aspect;
-          root.position.set((fraction * 2 - 1) * halfWidth, width >= 1024 ? 0.75 : 1.1, 0);
+          root.position.set((fraction * 2 - 1) * halfWidth, centered ? 0 : wide ? 0.75 : 1.1, 0);
           root.scale.setScalar(width >= 1024 ? 1 : 0.72);
         };
         resize();
@@ -219,7 +220,7 @@ export default function Scene3D({ mode }: { mode: SceneMode }) {
       disposed = true;
       cleanup();
     };
-  }, []);
+  }, [centered]);
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">

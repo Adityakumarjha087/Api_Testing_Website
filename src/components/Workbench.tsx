@@ -31,7 +31,7 @@ type View = "agent" | "studio" | "history";
 
 const newId = () => crypto.randomUUID();
 
-export default function Workbench() {
+export default function Workbench({ locked = false }: { locked?: boolean }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
   const [health, setHealth] = useState<Health | null>(null);
@@ -231,6 +231,13 @@ export default function Workbench() {
     settle("idle");
   };
 
+  const lock = async () => {
+    agentAbort.current?.abort();
+    studioAbort.current?.abort();
+    await fetch("/api/logout", { method: "POST" }).catch(() => {});
+    window.location.reload();
+  };
+
   const show = (target: View) => (view === target ? "flex" : "hidden");
 
   return (
@@ -263,6 +270,11 @@ export default function Workbench() {
           {turns.length ? (
             <button type="button" className="btn text-xs" onClick={resetSession}>
               <Icon name="plus" className="h-3.5 w-3.5" /> New session
+            </button>
+          ) : null}
+          {locked ? (
+            <button type="button" className="btn text-xs" onClick={lock}>
+              Lock
             </button>
           ) : null}
         </div>

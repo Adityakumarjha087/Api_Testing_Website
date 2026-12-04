@@ -1,9 +1,12 @@
 import { DEFAULT_MODEL } from "@/lib/agent";
+import { requireAuth } from "@/lib/auth";
 import { allowPrivateDefault } from "@/lib/ssrf";
 
 export const dynamic = "force-dynamic";
 
-export function GET() {
+export function GET(req: Request) {
+  const denied = requireAuth(req);
+  if (denied) return denied;
   return Response.json(
     {
       groq: Boolean(process.env.GROQ_API_KEY?.trim()),
