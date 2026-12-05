@@ -1,3 +1,4 @@
+// Session cookie parsing/serialization helpers.
 import { summarizeSteps } from "./format";
 import type { ApiRequest, ApiResponse, AssertionResult, ChatMessage, HttpMethod, Step, StepError } from "./types";
 import { METHODS } from "./types";
