@@ -1,5 +1,7 @@
 "use client";
 
+// History rail showing saved request runs and quick actions.
+
 import { formatMs } from "@/lib/format";
 import type { HistoryEntry } from "@/lib/history";
 import { Icon, MethodBadge, StatusPill } from "./ui";
