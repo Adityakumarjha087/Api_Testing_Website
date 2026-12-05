@@ -1,5 +1,7 @@
 "use client";
 
+// Shared small UI primitives used across Orbit components.
+
 import { useState } from "react";
 import { statusTone, tokenizeJson, type Tone } from "@/lib/format";
 
