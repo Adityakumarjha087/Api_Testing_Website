@@ -1,3 +1,4 @@
+// Tests for client-side library helpers.
 import { beforeEach, describe, expect, it } from "vitest";
 import { formatBytes, formatMs, prettyBody, statusTone, summarizeSteps, toCurl, tokenizeJson } from "@/lib/format";
 import {
