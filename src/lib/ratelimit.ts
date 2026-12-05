@@ -1,3 +1,4 @@
+// In-memory sliding-window rate limiter for API routes.
 import { clientIp } from "./auth";
 
 export interface RateDecision {
