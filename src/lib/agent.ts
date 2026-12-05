@@ -1,3 +1,4 @@
+// Agent loop that plans, executes, and summarizes API test runs.
 import { evaluateExpectations } from "./assertions";
 import { RequestError } from "./errors";
 import { executeRequest, type ExecuteOptions } from "./http";
