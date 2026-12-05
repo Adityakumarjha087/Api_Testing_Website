@@ -1,5 +1,7 @@
 "use client";
 
+// Agent panel UI for prompt input, live steps, and run controls.
+
 import { useEffect, useRef, useState } from "react";
 import type { Turn } from "@/lib/session";
 import type { Step } from "@/lib/types";
