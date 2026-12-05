@@ -1,3 +1,4 @@
+// API route that streams agent planning/execution events via NDJSON.
 import Groq from "groq-sdk";
 import { requireAuth } from "@/lib/auth";
 import { handleAgent } from "@/lib/handlers";
