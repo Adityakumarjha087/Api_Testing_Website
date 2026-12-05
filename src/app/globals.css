@@ -1,3 +1,4 @@
+/* Global theme tokens and base styles for the Orbit interface. */
 @import "tailwindcss";
 
 @theme inline {
