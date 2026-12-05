@@ -1,3 +1,4 @@
+// Zod schemas for validating agent and request payloads.
 import { z } from "zod";
 import { JSON_OPS, METHODS } from "./types";
 
