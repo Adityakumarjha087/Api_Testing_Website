@@ -1,3 +1,4 @@
+// Tests for session cookie utilities.
 import { describe, expect, it } from "vitest";
 import { buildMessages, draftFromRequest, isJsonText, requestFromDraft, type Turn } from "@/lib/session";
 import { makeResponse } from "./helpers";
