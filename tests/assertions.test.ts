@@ -1,3 +1,4 @@
+// Tests for assertion evaluation logic.
 import { describe, expect, it } from "vitest";
 import { deepEqual, evaluateExpectations, getPath, typeOf } from "@/lib/assertions";
 import { makeResponse } from "./helpers";
