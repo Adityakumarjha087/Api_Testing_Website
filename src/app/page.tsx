@@ -1,3 +1,4 @@
+// Server entry page that gates the workbench behind session auth.
 import { cookies } from "next/headers";
 import LoginScreen from "@/components/LoginScreen";
 import Workbench from "@/components/Workbench";
