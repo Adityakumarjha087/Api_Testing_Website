@@ -1,3 +1,4 @@
+// Proxy API route that validates and forwards user API requests safely.
 import { requireAuth } from "@/lib/auth";
 import { handleProxy } from "@/lib/handlers";
 import { createRateLimiter, enforceRateLimit, formatWait, limitFromEnv } from "@/lib/ratelimit";
