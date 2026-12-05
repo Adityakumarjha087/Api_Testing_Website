@@ -1,5 +1,7 @@
 "use client";
 
+// Step card component displaying a single agent execution step.
+
 import { useState } from "react";
 import { formatBytes, formatMs, prettyBody } from "@/lib/format";
 import { stepPassed, type Step } from "@/lib/types";
