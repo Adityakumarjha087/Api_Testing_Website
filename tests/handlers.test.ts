@@ -1,3 +1,4 @@
+// Tests for API handler behavior and error mapping.
 import { describe, expect, it, vi } from "vitest";
 import type { ChatClient } from "@/lib/agent";
 import { RequestError } from "@/lib/errors";
