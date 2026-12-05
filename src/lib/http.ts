@@ -1,3 +1,4 @@
+// Outbound HTTP request builder with timeout and response shaping.
 import { RequestError } from "./errors";
 import { allowPrivateDefault, assertUrlAllowed, type LookupFn } from "./ssrf";
 import type { ApiRequest, ApiResponse, HttpMethod } from "./types";
