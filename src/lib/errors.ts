@@ -1,3 +1,4 @@
+// Typed request error helpers for consistent API error responses.
 export type RequestErrorCode =
   | "INVALID_URL"
   | "INVALID_HEADER"
