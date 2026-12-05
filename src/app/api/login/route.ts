@@ -1,3 +1,4 @@
+// Login API route that verifies the gate password and sets session cookie.
 import { createFailureLimiter, gatePassword, handleLogin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
