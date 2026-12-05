@@ -1,5 +1,7 @@
 "use client";
 
+// Decorative 3D scene rendered on the login screen.
+
 import { useEffect, useRef } from "react";
 
 export type SceneMode = "idle" | "busy" | "pass" | "fail";
