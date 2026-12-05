@@ -1,3 +1,4 @@
+// Local/server history storage and subscription utilities.
 import type { ApiRequest } from "./types";
 
 export interface HistoryEntry {
