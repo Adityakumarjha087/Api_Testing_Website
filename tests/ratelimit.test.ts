@@ -1,3 +1,4 @@
+// Tests for rate limiter enforcement.
 import { describe, expect, it } from "vitest";
 import { createRateLimiter, enforceRateLimit, formatWait, limitFromEnv } from "@/lib/ratelimit";
 
