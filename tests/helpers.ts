@@ -1,3 +1,4 @@
+// Shared test helpers and fixtures.
 import type { ApiResponse } from "@/lib/types";
 
 export function makeResponse(overrides: Partial<ApiResponse> = {}): ApiResponse {
