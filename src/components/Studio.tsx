@@ -1,5 +1,7 @@
 "use client";
 
+// Top-level studio layout combining workbench and agent panel.
+
 import { useState } from "react";
 import { formatBytes, formatMs, prettyBody, toCurl } from "@/lib/format";
 import { isJsonText, methodHasBody, requestFromDraft, type Draft, type StudioResult } from "@/lib/session";
