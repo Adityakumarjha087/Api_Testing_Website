@@ -1,3 +1,4 @@
+// Tests for auth token signing and verification.
 import { describe, expect, it } from "vitest";
 import {
   clientIp,
