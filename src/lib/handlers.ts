@@ -1,3 +1,4 @@
+// Core request handlers shared by API route modules.
 import { DEFAULT_MODEL, runAgent, type ChatClient } from "./agent";
 import { evaluateExpectations } from "./assertions";
 import { RequestError } from "./errors";
