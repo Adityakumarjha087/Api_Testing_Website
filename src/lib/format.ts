@@ -1,3 +1,4 @@
+// Formatting helpers for durations, bytes, and display values.
 import type { ApiRequest, Step } from "./types";
 
 export function formatBytes(bytes: number): string {
