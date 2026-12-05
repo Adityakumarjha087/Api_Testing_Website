@@ -1,3 +1,4 @@
+// Shared TypeScript types for requests, responses, and agent events.
 export const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"] as const;
 export type HttpMethod = (typeof METHODS)[number];
 
