@@ -1,3 +1,4 @@
+// Session signing and gate-password authentication utilities.
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 /**
