@@ -1,3 +1,4 @@
+// NDJSON stream encoding/parsing helpers for agent events.
 /** Yields one parsed value per line of a newline-delimited JSON stream. */
 export async function* readNdjson<T>(stream: ReadableStream<Uint8Array>): AsyncGenerator<T> {
   const reader = stream.getReader();
