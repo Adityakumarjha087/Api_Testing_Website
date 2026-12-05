@@ -1,3 +1,4 @@
+// Tests for agent planning/execution behavior.
 import { describe, expect, it, vi } from "vitest";
 import { runAgent, summarizeForModel, type ChatClient } from "@/lib/agent";
 import { RequestError } from "@/lib/errors";
