@@ -1,5 +1,7 @@
 "use client";
 
+// Password gate screen for accessing the Orbit workbench.
+
 import { useState } from "react";
 import Scene3D, { type SceneMode } from "./Scene3D";
 
