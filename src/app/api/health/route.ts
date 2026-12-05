@@ -1,3 +1,4 @@
+// Health check endpoint exposing service status and config flags.
 import { DEFAULT_MODEL } from "@/lib/agent";
 import { requireAuth } from "@/lib/auth";
 import { allowPrivateDefault } from "@/lib/ssrf";
