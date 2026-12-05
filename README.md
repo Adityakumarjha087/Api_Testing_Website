@@ -1,3 +1,4 @@
+<!-- Project overview and setup instructions for Orbit API lab. -->
 # Orbit — AI API test lab
 
 Describe an API test in plain language. A Groq-hosted model plans the requests, the app
