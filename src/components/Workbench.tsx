@@ -1,5 +1,7 @@
 "use client";
 
+// Manual API workbench for composing and sending HTTP requests.
+
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   addHistory,
