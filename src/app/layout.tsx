@@ -1,3 +1,4 @@
+// Root layout defining fonts, metadata, and document shell.
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
