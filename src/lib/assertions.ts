@@ -1,3 +1,4 @@
+// Assertion evaluation helpers for validating API responses.
 import type { ApiResponse, AssertionResult, Expectation, JsonCheck } from "./types";
 
 export interface PathResult {
