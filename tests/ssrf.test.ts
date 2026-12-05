@@ -1,3 +1,4 @@
+// Tests for SSRF URL validation and address classification.
 import { describe, expect, it } from "vitest";
 import { RequestError } from "@/lib/errors";
 import { allowPrivateDefault, assertUrlAllowed, classifyAddress } from "@/lib/ssrf";
