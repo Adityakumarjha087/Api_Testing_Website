@@ -1,3 +1,4 @@
+// SSRF protection utilities for validating outbound target URLs.
 import { lookup as dnsLookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import { RequestError } from "./errors";
