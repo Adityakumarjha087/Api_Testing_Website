@@ -1,3 +1,4 @@
+// ESLint flat config for Next.js core-web-vitals and TypeScript rules.
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
