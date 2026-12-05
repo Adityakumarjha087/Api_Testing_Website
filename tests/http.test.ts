@@ -1,3 +1,4 @@
+// Tests for HTTP request/response handling utilities.
 import { describe, expect, it } from "vitest";
 import { buildBody, buildHeaders, executeRequest, parseUrl } from "@/lib/http";
 import type { ApiRequest } from "@/lib/types";
