@@ -6,6 +6,18 @@
 Describe an API test in plain language. A Groq-hosted model plans the requests, the app
 sends them for real, checks the responses itself and reports what passed.
 
+## Screenshots
+
+| Light | Dark |
+| --- | --- |
+| ![Orbit in the light theme](docs/screenshots/desktop-light.png) | ![Orbit in the dark theme](docs/screenshots/desktop-dark.png) |
+
+| Request Studio with a response | Mobile (390 px) |
+| --- | --- |
+| ![Request Studio showing a 200 response](docs/screenshots/studio-light.png) | <img src="docs/screenshots/mobile-light.png" alt="Orbit on a phone" width="260"> |
+
+The header has a sun/moon button to switch themes; the first visit follows the OS setting.
+
 See [WORKFLOW.md](WORKFLOW.md) for the architecture, request flow diagram, deployment and environment variables.
 
 ## Setup
