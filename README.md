@@ -1,8 +1,12 @@
 <!-- Project overview and setup instructions for Orbit API lab. -->
 # Orbit — AI API test lab
 
+**Live:** https://api-qa-bot.vercel.app
+
 Describe an API test in plain language. A Groq-hosted model plans the requests, the app
 sends them for real, checks the responses itself and reports what passed.
+
+See [WORKFLOW.md](WORKFLOW.md) for the architecture, request flow diagram, deployment and environment variables.
 
 ## Setup
 
