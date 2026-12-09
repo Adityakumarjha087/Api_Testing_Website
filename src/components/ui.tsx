@@ -50,7 +50,7 @@ const HIGHLIGHT_LIMIT = 150_000;
 export function CodeView({ text, className = "" }: { text: string; className?: string }) {
   return (
     <pre
-      className={`overflow-auto rounded-xl border border-line bg-black/40 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words ${className}`}
+      className={`overflow-auto rounded-xl border border-line bg-code p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words ${className}`}
     >
       {text.length === 0 ? (
         <span className="text-dim">(empty body)</span>
@@ -93,14 +93,14 @@ export function RichText({ text }: { text: string }) {
       {parts.map((part, i) => {
         if (part.length > 2 && part.startsWith("`") && part.endsWith("`")) {
           return (
-            <code key={i} className="rounded bg-white/10 px-1 py-0.5 font-mono text-[0.85em] text-ion">
+            <code key={i} className="rounded bg-fg/10 px-1 py-0.5 font-mono text-[0.85em] text-ion">
               {part.slice(1, -1)}
             </code>
           );
         }
         if (part.length > 4 && part.startsWith("**") && part.endsWith("**")) {
           return (
-            <strong key={i} className="font-semibold text-white">
+            <strong key={i} className="font-semibold text-fg">
               {part.slice(2, -2)}
             </strong>
           );

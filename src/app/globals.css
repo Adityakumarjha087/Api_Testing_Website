@@ -1,24 +1,104 @@
 /* Global theme tokens and base styles for the Orbit interface. */
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-ink: #05060b;
-  --color-panel: rgb(11 14 25 / 0.68);
-  --color-raised: rgb(255 255 255 / 0.045);
-  --color-line: rgb(148 163 184 / 0.15);
-  --color-fg: #e7eaf3;
-  --color-dim: #8f97ab;
-  --color-volt: #8b7bff;
-  --color-ion: #38d6ee;
-  --color-pass: #3ddc97;
-  --color-fail: #ff6b81;
-  --color-warn: #fbbf4d;
+  /* Colours come from the active theme (see :root / .dark below). */
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-dim: var(--dim);
+  --color-volt: var(--volt);
+  --color-ion: var(--ion);
+  --color-pass: var(--pass);
+  --color-fail: var(--fail);
+  --color-warn: var(--warn);
+  --color-code: var(--code);
 
   --animate-rise: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-fade: fade 0.3s ease-out both;
+}
+
+/* Light theme: white and green, with soft depth. */
+:root {
+  color-scheme: light;
+  --ink: #ffffff;
+  --panel: rgb(255 255 255 / 0.72);
+  --raised: #f0fdf4;
+  --line: #bbf7d0;
+  --fg: #052e16;
+  --dim: #14532d;
+  --volt: #16a34a;
+  --ion: #0f766e;
+  --pass: #15803d;
+  --fail: #dc2626;
+  --warn: #b45309;
+  --code: rgb(240 253 244 / 0.85);
+  --hover: rgb(22 163 74 / 0.1);
+  --hover-line: #86efac;
+  --field: rgb(255 255 255 / 0.85);
+  --live-fill: #ffffff;
+  --on-accent: #052e16;
+  --accent-a: #4ade80;
+  --accent-b: #22c55e;
+  --accent-glow: rgb(34 197 94 / 0.45);
+  --grid-line: rgb(22 163 74 / 0.07);
+  --scroll: rgb(22 163 74 / 0.3);
+  --selection: rgb(34 197 94 / 0.3);
+  --glass-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(5 46 22 / 0.06), 0 8px 16px -6px rgb(5 46 22 / 0.08),
+    0 24px 48px -20px rgb(22 101 52 / 0.22);
+  --card-bg: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(240 253 244 / 0.8));
+  --card-shadow: 0 1px 2px rgb(5 46 22 / 0.05), 0 6px 14px -6px rgb(22 101 52 / 0.18);
+  --card-shadow-hover: 0 2px 4px rgb(5 46 22 / 0.06), 0 18px 34px -12px rgb(22 101 52 / 0.32);
+  --tok-key: #166534;
+  --tok-string: #0f766e;
+  --tok-number: #b45309;
+  --tok-literal: #7c3aed;
+  --tok-punct: #4b5563;
+}
+
+/* Dark theme: true black with emerald, cyan and violet accents. */
+.dark {
+  color-scheme: dark;
+  --ink: #000000;
+  --panel: rgb(10 10 10 / 0.72);
+  --raised: #111111;
+  --line: #262626;
+  --fg: #ffffff;
+  --dim: #a3a3a3;
+  --volt: #a78bfa;
+  --ion: #22d3ee;
+  --pass: #10b981;
+  --fail: #ff6b81;
+  --warn: #fbbf4d;
+  --code: rgb(0 0 0 / 0.5);
+  --hover: rgb(255 255 255 / 0.08);
+  --hover-line: #404040;
+  --field: rgb(10 10 10 / 0.8);
+  --live-fill: #0a0a0a;
+  --on-accent: #000000;
+  --accent-a: #22d3ee;
+  --accent-b: #a78bfa;
+  --accent-glow: rgb(167 139 250 / 0.6);
+  --grid-line: rgb(255 255 255 / 0.045);
+  --scroll: rgb(163 163 163 / 0.3);
+  --selection: rgb(167 139 250 / 0.45);
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 24px 60px -30px rgb(0 0 0 / 0.9);
+  --card-bg: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.02));
+  --card-shadow: none;
+  --card-shadow-hover: 0 10px 30px -14px rgb(16 185 129 / 0.25);
+  --tok-key: #a5b4fc;
+  --tok-string: #6ee7b7;
+  --tok-number: #fbbf4d;
+  --tok-literal: #c4b5fd;
+  --tok-punct: #a3a3a3;
 }
 
 @keyframes rise {
@@ -57,6 +137,15 @@
     box-shadow: 0 0 0 7px transparent;
   }
 }
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, 3vh, 0) scale(1.12);
+  }
+}
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -71,31 +160,79 @@ body {
 body {
   color: var(--color-fg);
   background:
-    radial-gradient(1100px 620px at 28% 8%, rgb(139 123 255 / 0.16), transparent 62%),
-    radial-gradient(900px 600px at 88% 96%, rgb(56 214 238 / 0.1), transparent 60%),
-    var(--color-ink);
+    radial-gradient(1100px 620px at 28% 8%, rgb(34 197 94 / 0.12), transparent 62%),
+    radial-gradient(900px 600px at 88% 96%, rgb(13 148 136 / 0.08), transparent 60%), var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
-  color-scheme: dark;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.dark body {
+  background:
+    radial-gradient(1100px 620px at 28% 8%, rgb(167 139 250 / 0.14), transparent 62%),
+    radial-gradient(900px 600px at 88% 96%, rgb(34 211 238 / 0.08), transparent 60%), var(--color-ink);
+}
+
+/* Light theme: slow, soft gradient blobs behind everything. */
+.glow-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  overflow: hidden;
+  pointer-events: none;
+}
+.glow-blobs span {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: drift 22s ease-in-out infinite;
+}
+.glow-blobs span:nth-child(1) {
+  top: -14vmax;
+  left: -10vmax;
+  background: radial-gradient(circle, #bbf7d0, transparent 70%);
+}
+.glow-blobs span:nth-child(2) {
+  bottom: -18vmax;
+  right: -12vmax;
+  background: radial-gradient(circle, #86efac, transparent 70%);
+  animation-duration: 28s;
+  animation-direction: reverse;
+}
+.glow-blobs span:nth-child(3) {
+  top: 30%;
+  left: 40%;
+  width: 30vmax;
+  height: 30vmax;
+  background: radial-gradient(circle, #a7f3d0, transparent 70%);
+  opacity: 0.4;
+  animation-duration: 34s;
+}
+.dark .glow-blobs {
+  display: none;
 }
 
 /* Faint grid over the scene, fading out toward the edges. */
 .backdrop-grid {
   background-image:
-    linear-gradient(rgb(148 163 184 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(148 163 184 / 0.05) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(ellipse at 40% 40%, black 10%, transparent 72%);
 }
 
 ::selection {
-  background: rgb(139 123 255 / 0.45);
+  background: var(--selection);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(148 163 184 / 0.25) transparent;
+  scrollbar-color: var(--scroll) transparent;
 }
 
 :focus-visible {
@@ -110,29 +247,38 @@ body {
     border: 1px solid var(--color-line);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
-    box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.05) inset,
-      0 24px 60px -30px rgb(0 0 0 / 0.8);
+    box-shadow: var(--glass-shadow);
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s;
   }
 
   .card {
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.02));
+    background: var(--card-bg);
     border: 1px solid var(--color-line);
     border-radius: 14px;
+    box-shadow: var(--card-shadow);
     transition:
       border-color 0.2s,
-      transform 0.2s,
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.25s,
       background 0.2s;
   }
   .card:hover {
-    border-color: rgb(148 163 184 / 0.28);
+    border-color: var(--hover-line);
+    box-shadow: var(--card-shadow-hover);
+  }
+  /* Light theme: cards lift and tilt slightly toward the viewer. */
+  :root:not(.dark) .card:hover {
+    transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateZ(8px);
   }
 
   /* Animated edge while a request is in flight. */
   .card-live {
     border-color: transparent;
     background:
-      linear-gradient(rgb(13 17 30), rgb(13 17 30)) padding-box,
+      linear-gradient(var(--live-fill), var(--live-fill)) padding-box,
       linear-gradient(90deg, transparent, var(--color-ion), var(--color-volt), transparent) border-box;
     background-size:
       100% 100%,
@@ -163,8 +309,8 @@ body {
       opacity 0.15s;
   }
   .btn:hover:not(:disabled) {
-    background: rgb(255 255 255 / 0.09);
-    border-color: rgb(148 163 184 / 0.3);
+    background: var(--hover);
+    border-color: var(--hover-line);
   }
   .btn:active:not(:disabled) {
     transform: scale(0.97);
@@ -175,15 +321,16 @@ body {
   }
   .btn-primary {
     border-color: transparent;
-    color: #070812;
+    color: var(--on-accent);
     font-weight: 600;
-    background: linear-gradient(120deg, var(--color-ion), var(--color-volt));
-    box-shadow: 0 6px 24px -8px rgb(139 123 255 / 0.7);
+    background: linear-gradient(120deg, var(--accent-a), var(--accent-b));
+    box-shadow: 0 6px 24px -8px var(--accent-glow);
   }
   .btn-primary:hover:not(:disabled) {
-    background: linear-gradient(120deg, #6fe5f7, #a498ff);
+    background: linear-gradient(120deg, var(--accent-a), var(--accent-b));
+    filter: brightness(1.08);
     border-color: transparent;
-    box-shadow: 0 8px 30px -6px rgb(139 123 255 / 0.9);
+    box-shadow: 0 8px 30px -6px var(--accent-glow);
   }
   .btn-ghost {
     border-color: transparent;
@@ -196,8 +343,8 @@ body {
   }
   .btn-danger {
     color: var(--color-fail);
-    border-color: rgb(255 107 129 / 0.35);
-    background: rgb(255 107 129 / 0.08);
+    border-color: color-mix(in oklab, var(--color-fail) 35%, transparent);
+    background: color-mix(in oklab, var(--color-fail) 8%, transparent);
   }
 
   .field {
@@ -205,7 +352,7 @@ body {
     min-width: 0;
     border-radius: 10px;
     border: 1px solid var(--color-line);
-    background: rgb(4 6 14 / 0.6);
+    background: var(--field);
     color: var(--color-fg);
     font-size: 0.8125rem;
     padding: 0.55rem 0.7rem;
@@ -214,12 +361,12 @@ body {
       box-shadow 0.15s;
   }
   .field::placeholder {
-    color: rgb(143 151 171 / 0.6);
+    color: color-mix(in oklab, var(--color-dim) 70%, transparent);
   }
   .field:focus {
     outline: none;
-    border-color: rgb(56 214 238 / 0.6);
-    box-shadow: 0 0 0 3px rgb(56 214 238 / 0.14);
+    border-color: color-mix(in oklab, var(--color-ion) 60%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ion) 14%, transparent);
   }
 
   .tab {
@@ -276,7 +423,7 @@ body {
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    border: 2px solid rgb(148 163 184 / 0.25);
+    border: 2px solid var(--scroll);
     border-top-color: var(--color-ion);
     animation: spin 0.7s linear infinite;
   }
@@ -290,23 +437,29 @@ body {
   }
 
   .tok-key {
-    color: #9db4ff;
+    color: var(--tok-key);
   }
   .tok-string {
-    color: #8fe3b0;
+    color: var(--tok-string);
   }
   .tok-number {
-    color: #f6b56b;
+    color: var(--tok-number);
   }
   .tok-literal {
-    color: #d79bff;
+    color: var(--tok-literal);
   }
   .tok-punct {
-    color: #8f97ab;
+    color: var(--tok-punct);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .glow-blobs span {
+    animation: none !important;
+  }
+  :root:not(.dark) .card:hover {
+    transform: none;
+  }
   *,
   *::before,
   *::after {

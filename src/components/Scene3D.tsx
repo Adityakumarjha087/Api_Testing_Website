@@ -3,14 +3,22 @@
 // Decorative 3D scene rendered on the login screen.
 
 import { useEffect, useRef } from "react";
+import { useTheme } from "./ThemeToggle";
 
 export type SceneMode = "idle" | "busy" | "pass" | "fail";
 
-const COLORS: Record<SceneMode, number> = {
-  idle: 0x8b7bff,
-  busy: 0x38d6ee,
-  pass: 0x3ddc97,
+const DARK_COLORS: Record<SceneMode, number> = {
+  idle: 0xa78bfa,
+  busy: 0x22d3ee,
+  pass: 0x10b981,
   fail: 0xff6b81,
+};
+// On a white page additive glow disappears, so the light theme uses deeper greens and normal blending.
+const LIGHT_COLORS: Record<SceneMode, number> = {
+  idle: 0x16a34a,
+  busy: 0x0d9488,
+  pass: 0x22c55e,
+  fail: 0xdc2626,
 };
 const SPEED: Record<SceneMode, number> = { idle: 0.2, busy: 1.5, pass: 0.4, fail: 0.08 };
 
@@ -21,6 +29,7 @@ const SPEED: Record<SceneMode, number> = { idle: 0.2, busy: 1.5, pass: 0.4, fail
 export default function Scene3D({ mode, centered = false }: { mode: SceneMode; centered?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const modeRef = useRef<SceneMode>(mode);
+  const light = useTheme() === "light";
 
   useEffect(() => {
     modeRef.current = mode;
@@ -49,10 +58,15 @@ export default function Scene3D({ mode, centered = false }: { mode: SceneMode; c
         const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
         camera.position.z = 9;
 
+        const COLORS = light ? LIGHT_COLORS : DARK_COLORS;
         const tint = new THREE.Color(COLORS[modeRef.current]);
         const target = new THREE.Color();
         const tinted: Array<{ color: InstanceType<typeof THREE.Color> }> = [];
-        const additive = { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false };
+        const additive = {
+          transparent: true,
+          blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+          depthWrite: false,
+        };
 
         const root = new THREE.Group();
         scene.add(root);
@@ -98,7 +112,11 @@ export default function Scene3D({ mode, centered = false }: { mode: SceneMode; c
           pivot.rotation.set(1.15 + i * 0.42, i * 0.8, 0);
           const ring = new THREE.Mesh(
             new THREE.TorusGeometry(radius, 0.007, 6, 200),
-            new THREE.MeshBasicMaterial({ color: 0xaab4d8, transparent: true, opacity: 0.2 }),
+            new THREE.MeshBasicMaterial({
+              color: light ? 0x16a34a : 0x737373,
+              transparent: true,
+              opacity: light ? 0.25 : 0.3,
+            }),
           );
           const packetMat = new THREE.MeshBasicMaterial({ color: tint });
           const packet = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 14), packetMat);
@@ -123,7 +141,7 @@ export default function Scene3D({ mode, centered = false }: { mode: SceneMode; c
         starGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
         const stars = new THREE.Points(
           starGeometry,
-          new THREE.PointsMaterial({ color: 0x9aa6cc, size: 0.04, opacity: 0.55, ...additive }),
+          new THREE.PointsMaterial({ color: light ? 0x4ade80 : 0xa3a3a3, size: 0.04, opacity: 0.55, ...additive }),
         );
         scene.add(stars);
 
@@ -222,7 +240,7 @@ export default function Scene3D({ mode, centered = false }: { mode: SceneMode; c
       disposed = true;
       cleanup();
     };
-  }, [centered]);
+  }, [centered, light]);
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">

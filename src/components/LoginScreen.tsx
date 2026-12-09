@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 import Scene3D, { type SceneMode } from "./Scene3D";
+import ThemeToggle from "./ThemeToggle";
 
 export default function LoginScreen() {
   const [password, setPassword] = useState("");
@@ -39,6 +40,7 @@ export default function LoginScreen() {
   return (
     <div className="grid h-dvh place-items-center px-4">
       <Scene3D mode={mode} centered />
+      <ThemeToggle className="fixed top-3 right-3" />
       <form
         className="glass animate-rise w-full max-w-sm rounded-2xl p-6"
         onSubmit={(event) => {

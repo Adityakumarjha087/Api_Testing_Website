@@ -27,6 +27,7 @@ import AgentPanel, { type Health } from "./AgentPanel";
 import HistoryRail from "./HistoryRail";
 import Scene3D, { type SceneMode } from "./Scene3D";
 import Studio from "./Studio";
+import ThemeToggle from "./ThemeToggle";
 import { Icon } from "./ui";
 
 type View = "agent" | "studio" | "history";
@@ -282,6 +283,7 @@ export default function Workbench({ locked = false }: { locked?: boolean }) {
               Lock
             </button>
           ) : null}
+          <ThemeToggle />
         </div>
       </header>
 
@@ -334,7 +336,7 @@ export default function Workbench({ locked = false }: { locked?: boolean }) {
             aria-current={view === key ? "page" : undefined}
             onClick={() => setView(key)}
             className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-medium transition-colors ${
-              view === key ? "bg-white/10 text-fg" : "text-dim"
+              view === key ? "bg-fg/10 text-fg" : "text-dim"
             }`}
           >
             <Icon name={icon} className="h-3.5 w-3.5" />
